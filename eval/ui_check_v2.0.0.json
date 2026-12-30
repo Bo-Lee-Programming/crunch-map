@@ -1,0 +1,225 @@
+{
+ "sw": true,
+ "axeHome": [],
+ "demo": {
+  "focus": "story",
+  "story": [
+   "STORM WARNING · WEEK 14",
+   "Dec 21–27: 22 h of work. You have 12.",
+   "That week you also lose 4 h to trip home.",
+   "185% of your time",
+   "What's piling up",
+   "Final project · CS 201 (due Jan 1)",
+   "5 h",
+   "Portfolio project · WRIT 150 (due Jan 7)",
+   "5 h"
+  ],
+  "tiles": [
+   "NEXT DEADLINE",
+   "in 12 days",
+   "HW 5 · CS 201 · Fri, Dec 4",
+   "NEXT STORM",
+   "in 8 days",
+   "Week 11 · Nov 30–Dec 6 · 18.5 h",
+   "MONEY, NEXT 30 DAYS",
+   "−$50",
+   "lowest balance · next bill Rent $650 Dec 1",
+   "DONE",
+   "10 of 24",
+   "42% of this term's deadlines"
+  ],
+  "soon": [
+   "Nov 18",
+   "Problem Set 3 (ECON 110)",
+   "Was due 4 days ago. Done?",
+   "Nov 20",
+   "HW 4 (CS 201)",
+   "Was due 2 days ago. Done?",
+   "Nov 24",
+   "STARTPolicy brief (paper) · ECON 110"
+  ],
+  "stripes": 17,
+  "fonts": [
+   "Bricolage Grotesque",
+   "JetBrains Mono"
+  ]
+ },
+ "compare": {
+  "code": "CM2.20260921.00000000224224421",
+  "out": [
+   "You",
+   "Friend",
+   "Good weeks for a study group",
+   "Week 9 · Nov 16–22 (you: Cloudy, friend: Fair)",
+   "Week 10 · Nov 23–29 (you: Cloudy, friend: Fair)",
+   "Week 12 · Dec 7–13 (you: Cloudy, friend: Cloudy)",
+   "Week 16 · Jan 4–10 (you: Cloudy, friend: Cloudy)",
+   "Storms you'll go through together",
+   "Week 15 · Dec 28–Jan 3"
+  ]
+ },
+ "axeCompare": [],
+ "done": {
+  "before": "−$50",
+  "after": "−$50",
+  "focus": "done-demo1-3"
+ },
+ "cap": {
+  "before": "Dec 21–27: 22 h of work. You have 12.",
+  "after": "Dec 21–27: 22 h of work. You have 14.",
+  "cap": "18"
+ },
+ "week": {
+  "sum0": "A normal week: 52.5 h free after sleep 56 h · classes 7.5 h · shifts 10 h · activities 2 h · meals and travel 15 h · rest day 16 h. You plan 16 h of coursework (30% of it).",
+  "sum1": "A normal week: 50.5 h free after sleep 56 h · classes 7.5 h · shifts 10 h · activities 4 h · meals and travel 15 h · rest day 16 h. You plan 16 h of coursework (32% of it).",
+  "capBefore": 16,
+  "capWithExtraShifts": 10,
+  "alerts": [
+   "high: Week 11 (Nov 30–Dec 6) needs 18.3 h; you have 16.",
+   "high: Week 14 (Dec 21–Dec 27) needs 22.2 h; you have 12.",
+   "high: Week 15 (Dec 28–Jan 3) needs 19.7 h; you have 16.",
+   "high: Rent $650 due Tue, Dec 1 would leave you at −$50.",
+   "med: Shift Tue 5pm–9pm the night before Midterm 2 (in class) (CS 201 Data Structures).",
+   "med: Shift Thu 5pm–9pm the night before Final exam 8-11am (CS 201 Data Structures).",
+   "med: Shift Tue 5pm–9pm the night before Final exam, 2pm (ECON 110 Microeconomics).",
+   "info: 5 study sessions moved to an earlier day."
+  ],
+  "planDays": [
+   "Mon, Nov 23 2",
+   "Tue, Nov 24 3",
+   "Wed, Nov 25 6",
+   "Thu, Nov 26 4",
+   "Fri, Nov 27 3",
+   "Sat, Nov 28 5",
+   "Sun, Nov 29 0"
+  ],
+  "study": 3,
+  "bills": 2,
+  "lifeRows": 3
+ },
+ "lifeAdd": {
+  "added": {
+   "title": "Financial aid form (FAFSA / CSS)",
+   "type": "admin",
+   "date": "2026-12-04",
+   "hours": 3
+  },
+  "status": "Added Financial aid form (FAFSA / CSS) (due Dec 4)."
+ },
+ "skip": "8 -> 7",
+ "axeWeek": [],
+ "axePlanner": [],
+ "report": "DEADLINES / 11 of 24 / 10 of 12 past deadlines done on time / COURSEWORK / 68 h done / 103 h still planned / EXAM STUDY / 0 sessions / of 16 planned so far / WORK / 90 h / of shifts so far · about $1575 / STORMS / 3 ahead / flattened 0 times · busiest: week 14 / BILLS / 0 paid / ticked off in your checklist",
+ "axeReport": [],
+ "flatten": {
+  "ms": 801,
+  "summary": "Start 6 items sooner and your peak week drops from 22 h to 16 h (a normal week gives you 16). Hours over your limit: 16 → 0. Storm weeks ahead: 3 → 0.",
+  "moves": 6,
+  "focus": "h-flat"
+ },
+ "axeFlatten": [],
+ "applied": {
+  "head": "Dec 14–20: 16 h of work. You have 16.",
+  "kicker": "Busiest week · Week 13",
+  "undo": true,
+  "stormWeeks": 0
+ },
+ "undone": {
+  "head": "Dec 21–27: 22 h of work. You have 12.",
+  "stormWeeks": 3
+ },
+ "axeResults": [],
+ "ics": {
+  "events": 47,
+  "starts": 7,
+  "first": "BEGIN:VCALENDAR | VERSION:2.0 | PRODID:-//Crunch Map//EN | CALSCALE:GREGORIAN | BEGIN:VEVENT | UID:crunchmap-1-20261002@local | DTSTAMP:20261122T081440Z | DTSTART;VALUE=DATE:20261002 | DTEND;VALUE=DATE:20261003 | SUMMARY:CS 201 Data Structures: HW 1 | DESCRIPTION:Assignment | END:VEVENT"
+ },
+ "card": {
+  "shown": true,
+  "w": 1080,
+  "h": 1350,
+  "focus": "h-card",
+  "alt": "Forecast card: a stripe for each week of the term, colored by hours of work. Worst week is week 14, Dec 21–27, with 22 h of work against 16 available."
+ },
+ "axeCard": [],
+ "confirm": {
+  "focus": "h-confirm",
+  "note": "We found 4 dated deadlines. 1 already passed, so it's marked done. \"Week N\" dates are set to that Friday; adjust if needed. Hours are a starting estimate; change them to fit you.",
+  "rows": [
+   {
+    "keep": true,
+    "title": "Lab report 1",
+    "type": "paper",
+    "date": "2026-10-02",
+    "approx": false,
+    "done": true
+   },
+   {
+    "keep": true,
+    "title": "Midterm 2",
+    "type": "exam",
+    "date": "2027-01-01",
+    "approx": true,
+    "done": false
+   },
+   {
+    "keep": true,
+    "title": "Quiz 3",
+    "type": "quiz",
+    "date": "2026-12-08",
+    "approx": false,
+    "done": false
+   },
+   {
+    "keep": true,
+    "title": "Final project",
+    "type": "project",
+    "date": "2026-12-09",
+    "approx": false,
+    "done": false
+   }
+  ]
+ },
+ "axeEditor": [],
+ "afterSave": {
+  "courses": [
+   "CS 201 Data Structures:9",
+   "ECON 110 Microeconomics:7",
+   "WRIT 150 Writing Seminar:5",
+   "Life & admin:3",
+   "BIO 120 Cell Biology:4"
+  ],
+  "crunch": [
+   "STORM WARNING · WEEK 11",
+   "Nov 30–Dec 6: 27 h of work. You have 16.",
+   "168% of your time"
+  ],
+  "persisted": true
+ },
+ "mobile": {
+  "stripesBottom": 335,
+  "storyHeadBottom": 1224,
+  "storyBottom": 2021,
+  "vh": 844,
+  "overflowX": false
+ },
+ "axeDark": [],
+ "axeAbout": [],
+ "offline": {
+  "online": false,
+  "core": "object",
+  "app": "object",
+  "pdf": "object",
+  "err": null,
+  "title": "Crunch Map: the command center for your semester",
+  "results": true,
+  "story": "Nov 30–Dec 6: 27 h of work. You have 16.",
+  "courses": 5,
+  "caches": [
+   "crunchmap-2.0.0"
+  ],
+  "cached": [
+   18
+  ]
+ }
+}

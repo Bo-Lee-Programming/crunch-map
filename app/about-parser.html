@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crunch Map: how well it reads syllabi</title><meta name="theme-color" content="#1c2238"><link rel="stylesheet" href="styles.css"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
+<body><header class="masthead"><div class="wrap"><p class="dateline mono"><span>Vol. 1</span><span>Methods</span><span>Offline · no account</span></p><p class="logo"><a href="index.html">Crunch Map</a></p><p class="tagline">The weather report for your semester.</p></div></header><main id="main" class="wrap">
+<p><a href="index.html">← Back to your forecast</a></p>
+<h1 class="display small">How well does it read a syllabus?</h1>
+<p>Crunch Map uses simple, transparent rules (no AI) to pre-fill a table of deadlines from what you paste. You always review the table before anything counts. Here is how the rules did on real, public course pages and syllabus PDFs we did <strong>not</strong> tune them on (web pages checked November 13, PDFs November 21, 2026). PDFs are read on your device with Mozilla's pdf.js.</p>
+<table class="plain">
+<thead><tr><th scope="col">Course page</th><th scope="col">Real deadlines</th><th scope="col">Found with the right date</th><th scope="col">Extra rows you'd untick</th></tr></thead>
+<tbody>
+<tr><td>Boston University CS 111 schedule</td><td>24</td><td>24</td><td>5: a header line, a lecture topic, and 3 sentence fragments about exam conflicts</td></tr>
+<tr><td>CU Boulder ASTR 5110 timetable (Fall 2022)</td><td>about 19</td><td>all of them</td><td>about 4, e.g. "No class (exam day)" and "Assign reviewers"</td></tr>
+<tr><td>MIT OCW 14.661 schedule</td><td>—</td><td>0</td><td>The page says "Session 9" instead of dates, so you add dates yourself in the table.</td></tr>
+<tr><td>Caltech Ch 112 syllabus (PDF, Fall 2025), opened with "Open a syllabus PDF"</td><td>4 in its Due Dates table (midterm, report, final in-class, take-home)</td><td>the midterm, report and take-home final, with the right dates</td><td>4 dated rows that are sentences around the dates, plus 18 undated lines, 16 of them unticked automatically</td></tr>
+<tr><td>University of Hawaii CEE 381 syllabus (PDF, Fall 2025)</td><td>11: HW #0 to #7, two midterms, the final</td><td>all 11, with the right dates</td><td>7 undated lines, 5 of them unticked automatically. Review sessions are skipped.</td></tr>
+</tbody></table>
+<h2>What this means</h2>
+<ul>
+<li>It rarely misses a dated deadline, but it often suggests a few extra rows. That's why the confirm table exists.</li>
+<li>Schedules that use session numbers or "TBA" need dates typed in.</li>
+<li>"Week 9" becomes the Friday of week 9 and is marked approximate.</li>
+<li>Undated sentences from a syllabus (grading, late policy) are listed but start unticked, so they don't count unless you tick them.</li>
+<li>These are five documents, not a large benchmark. The sample semester in the app was used to develop the rules (21 of 21 correct after tuning), so it doesn't count as a test.</li>
+</ul>
+</main><footer class="wrap foot mono"><p>Crunch Map, built in November 2026.</p></footer></body></html>

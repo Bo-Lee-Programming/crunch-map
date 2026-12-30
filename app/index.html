@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crunch Map: the command center for your semester</title>
+<meta name="description" content="Paste each course's schedule. Crunch Map estimates your hours of work week by week, finds the storm weeks where classes collide, and tells you when to start. Offline, no account.">
+<meta name="theme-color" content="#1c2238">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <p class="dateline mono"><span>Vol. 1</span><span id="edition">Semester edition</span><span>Offline · no account</span></p>
+    <p class="logo"><a href="index.html">Crunch Map</a></p>
+    <p class="tagline">The command center for your semester: classes, shifts, money and sleep in one plan.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- First visit -->
+  <section id="empty" aria-labelledby="h-start">
+    <h1 id="h-start" class="display">Which week is going to break?</h1>
+    <p class="lead">Your syllabi don't know about your job, your club, your rent or your sleep. Crunch Map puts all of it in one plan, warns you weeks before something gives, and offers a fix.</p>
+    <div class="row">
+      <button type="button" id="demo" class="btn primary">See a sample semester</button>
+      <button type="button" id="start-own" class="btn">Map my own classes</button>
+    </div>
+    <ol class="steps">
+      <li><span class="mono">01</span><b>Open</b> each syllabus PDF, or paste the schedule: a table, a list, any text.</li>
+      <li><span class="mono">02</span><b>Check</b> the deadlines we found. Untick extras, fix dates, set hours.</li>
+      <li><span class="mono">03</span><b>See the storms</b> coming, then flatten them with one tap.</li>
+    </ol>
+  </section>
+
+  <!-- Forecast -->
+  <section id="results" aria-labelledby="h-results" hidden>
+    <h1 id="h-results" class="display small">Your semester forecast</h1>
+
+    <figure class="stripes-fig">
+      <div id="stripes" class="stripes" role="group" aria-label="Weekly forecast. Each stripe is one week; select one to see it."></div>
+      <div id="stripe-axis" class="stripe-axis mono" aria-hidden="true"></div>
+      <figcaption class="legend" id="legend"></figcaption>
+    </figure>
+
+    <section class="yourweek" aria-labelledby="h-week">
+      <h2 id="h-week">Your week</h2>
+      <p id="week-sum" class="captotal mono" role="status"></p>
+      <div class="capacity">
+        <label for="cap">Coursework hours in a normal week</label>
+        <div class="stepper">
+          <button type="button" class="btn small" id="cap-down" aria-label="Fewer coursework hours">−</button>
+          <input id="cap" type="number" min="3" max="80" step="1" inputmode="numeric">
+          <button type="button" class="btn small" id="cap-up" aria-label="More coursework hours">+</button>
+        </div>
+      </div>
+      <p class="help">The rest of your life sets how much of that is really there. Open a section to change it.</p>
+
+      <details id="d-body" class="setup">
+        <summary>Sleep and a rest day</summary>
+        <div class="row addrow">
+          <label>Sleep <input id="b-sleep" type="number" min="5" max="11" step="0.5"> h a night</label>
+          <label>Up at <input id="b-wake" type="text" inputmode="text" placeholder="7:30"></label>
+          <label>Meals, getting ready, travel <input id="b-personal" type="number" min="0" max="8" step="0.5"> h a day</label>
+          <label>Rest day <select id="b-rest"><option value="-1">None</option><option value="0">Mon</option><option value="1">Tue</option><option value="2">Wed</option><option value="3">Thu</option><option value="4">Fri</option><option value="5">Sat</option><option value="6">Sun</option></select></label>
+        </div>
+        <p class="help">Nothing is ever scheduled on your rest day or during your sleep. If a week needs more than it has, Crunch Map warns you instead of cutting your sleep.</p>
+      </details>
+
+      <details id="d-classes" class="setup">
+        <summary>Class times</summary>
+        <p class="help">Type when each class meets, like <span class="mono">MWF 10:00-10:50</span> or <span class="mono">TR 2-3:15pm</span>.</p>
+        <ul id="meets" class="meets"></ul>
+      </details>
+
+      <details id="d-work" class="setup">
+        <summary>Job shifts and pay</summary>
+        <ul id="jobs" class="chips" aria-label="Jobs"></ul>
+        <div class="row addrow">
+          <label for="j-title" class="visually-hidden">Job</label><input id="j-title" type="text" placeholder="e.g. Library job" autocomplete="off">
+          <label for="j-shifts" class="visually-hidden">Shifts</label><input id="j-shifts" type="text" placeholder="Tu Th 5-9pm; Sat 10am-12pm" autocomplete="off">
+          <label for="j-wage" class="visually-hidden">Pay per hour</label><span class="help">$</span><input id="j-wage" type="number" min="0" step="0.25" placeholder="16"><span class="help">/h</span>
+          <label for="j-pay" class="visually-hidden">Paid</label><select id="j-pay"><option value="biweekly">every 2 weeks</option><option value="weekly">weekly</option></select>
+          <button type="button" id="j-add" class="btn small">Add job</button>
+        </div>
+        <p id="j-status" class="help" role="status"></p>
+      </details>
+
+      <details id="d-acts" class="setup">
+        <summary>Clubs, teams and other regular things</summary>
+        <ul id="acts" class="chips" aria-label="Activities"></ul>
+        <div class="row addrow">
+          <label for="a-title" class="visually-hidden">Activity</label><input id="a-title" type="text" placeholder="e.g. Robotics club" list="cm-presets" autocomplete="off">
+          <label for="a-when" class="visually-hidden">When</label><input id="a-when" type="text" placeholder="W 7-9pm" autocomplete="off">
+          <button type="button" id="a-add" class="btn small">Add</button>
+        </div>
+        <datalist id="cm-presets"><option value="Sports team"></option><option value="Club or society"></option><option value="Volunteering"></option><option value="Family care"></option><option value="Commute"></option><option value="Gym"></option></datalist>
+        <p id="a-status" class="help" role="status"></p>
+      </details>
+
+      <details id="busy" class="setup">
+        <summary>Busy weeks: a trip home, extra shifts, a sick week</summary>
+        <p class="help">Hours you'll lose in one particular week. Extra shifts also add to your pay.</p>
+        <ul id="life-events" class="chips" aria-label="Busy weeks"></ul>
+        <div class="row addrow">
+          <label for="le-kind" class="visually-hidden">Kind</label><select id="le-kind"><option value="lose">Away or busy</option><option value="extra">Extra shifts</option></select>
+          <label for="le-name" class="visually-hidden">What</label><input id="le-name" type="text" placeholder="e.g. Trip home" autocomplete="off">
+          <label for="le-date" class="visually-hidden">Week of</label><input id="le-date" type="date">
+          <label for="le-hours" class="visually-hidden">Hours</label><input id="le-hours" type="number" min="0.5" max="80" step="0.5" value="8"><span class="help">h</span>
+          <button type="button" id="le-add" class="btn small">Add</button>
+        </div>
+      </details>
+
+      <details id="d-money" class="setup">
+        <summary>Money and bills</summary>
+        <div class="row addrow"><label>Money in your account now <span class="help">$</span><input id="m-balance" type="number" step="1"></label></div>
+        <ul id="bills" class="chips" aria-label="Bills"></ul>
+        <div class="row addrow">
+          <label for="bl-title" class="visually-hidden">Bill</label><input id="bl-title" type="text" placeholder="e.g. Rent" list="bill-presets" autocomplete="off">
+          <label for="bl-amount" class="visually-hidden">Amount</label><span class="help">$</span><input id="bl-amount" type="number" min="0" step="1" placeholder="650">
+          <label for="bl-day" class="visually-hidden">Day of month</label><span class="help">due day</span><input id="bl-day" type="number" min="1" max="28" step="1" placeholder="1">
+          <button type="button" id="bl-add" class="btn small">Add bill</button>
+        </div>
+        <datalist id="bill-presets"><option value="Rent"></option><option value="Phone"></option><option value="Utilities"></option><option value="Internet"></option><option value="Groceries budget"></option><option value="Car insurance"></option><option value="Loan payment"></option></datalist>
+        <p class="help">Pay is worked out from your shifts. Crunch Map warns you before a bill would overdraw you and can suggest extra shifts in the week that can best spare the time.</p>
+      </details>
+    </section>
+
+    <article id="story" class="story" tabindex="-1" aria-labelledby="story-head"></article>
+
+    <section id="alerts" class="alerts" aria-labelledby="alerts-head">
+      <h2 id="alerts-head" tabindex="-1">Heads up</h2>
+      <p id="alerts-count" class="help"></p>
+      <ul id="alerts-list" class="alert-list"></ul>
+    </section>
+
+    <div id="flat" class="panel" hidden>
+      <h2 id="h-flat" tabindex="-1">Flatten my storms</h2>
+      <p id="flat-summary"></p>
+      <div id="flat-out"></div>
+      <div class="row">
+        <button type="button" id="flat-apply" class="btn primary">Use this plan</button>
+        <button type="button" id="flat-cancel" class="btn">Not now</button>
+      </div>
+      <p class="help">The plan only changes when you start, and sometimes when to aim to finish. Deadlines never move, and nothing is scheduled in the past.</p>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <section id="planner" class="planner" aria-labelledby="h-plan">
+      <h2 id="h-plan" tabindex="-1">Week plan</h2>
+      <div class="row plan-nav">
+        <button type="button" id="plan-prev" class="btn small" aria-label="Previous week">←</button>
+        <span id="plan-label" class="mono" role="status"></span>
+        <button type="button" id="plan-next" class="btn small" aria-label="Next week">→</button>
+        <button type="button" id="plan-today" class="btn small">This week</button>
+      </div>
+      <p class="help">Your classes, shifts and activities, with coursework and exam study fitted into the free time around them, earliest deadline first. Change your week or tick things off and the plan redraws.</p>
+      <div class="plan-legend" aria-hidden="true"><span><i class="k-class"></i>Class</span><span><i class="k-shift"></i>Shift</span><span><i class="k-activity"></i>Activity</span><span><i class="k-study"></i>Exam study</span><span><i class="k-work"></i>Coursework</span></div>
+      <div id="plan-grid" class="plan-grid"></div>
+    </section>
+
+    <div class="row actions">
+      <button type="button" id="share" class="btn primary">Share my forecast</button>
+      <button type="button" id="ics" class="btn">Add to calendar</button>
+      <button type="button" id="compare-open" class="btn" aria-expanded="false" aria-controls="compare">Compare with a friend</button>
+      <button type="button" id="report-open" class="btn" aria-expanded="false" aria-controls="report">Semester report</button>
+      <span id="act-status" class="help" role="status"></span>
+    </div>
+    <div class="row checks">
+      <label class="check"><input type="checkbox" id="ics-starts" checked> Calendar includes "start working" reminders</label>
+      <label class="check"><input type="checkbox" id="ics-study" checked> and exam study sessions</label>
+    </div>
+
+    <div id="card-wrap" class="panel" hidden>
+      <h2 id="h-card" tabindex="-1">Your forecast card</h2>
+      <p class="help">Preview. It shows the shape of your term, your worst week, and course codes only.</p>
+      <img id="card-img" alt="" width="360" height="450">
+      <div class="row">
+        <button type="button" id="card-share" class="btn primary" hidden>Share image</button>
+        <a id="card-download" class="btn" download="crunch-map-forecast.png" href="#">Save image</a>
+        <button type="button" id="card-copy" class="btn">Copy as text</button>
+        <span id="card-status" class="help" role="status"></span>
+      </div>
+    </div>
+
+    <div id="report" class="panel report" hidden>
+      <h2 id="h-report" tabindex="-1">Semester report</h2>
+      <p id="report-sub" class="help"></p>
+      <div id="report-tiles" class="tiles"></div>
+      <h3>Hours by course</h3>
+      <div class="table-wrap"><table class="plain" id="report-courses"><thead><tr><th scope="col">Course</th><th scope="col">Done</th><th scope="col">Planned</th><th scope="col">Progress</th></tr></thead><tbody></tbody></table></div>
+      <div class="row"><button type="button" id="report-copy" class="btn small">Copy as text</button><span id="report-status" class="help" role="status"></span></div>
+    </div>
+
+    <div id="compare" class="panel" hidden>
+      <h2 id="h-compare" tabindex="-1">Compare with a friend</h2>
+      <p class="help">Swap codes to find a good week for a study group, or the storm you'll go through together. A code holds only your hours per week, never course names.</p>
+      <div class="row">
+        <label for="my-code" class="visually-hidden">Your code</label>
+        <input id="my-code" class="mono code" type="text" readonly>
+        <button type="button" id="copy-code" class="btn small">Copy my code</button>
+      </div>
+      <div class="row">
+        <label for="friend-code" class="visually-hidden">Friend's code</label>
+        <input id="friend-code" class="mono code" type="text" placeholder="Paste a friend's code (CM1.…)" autocomplete="off" spellcheck="false">
+        <button type="button" id="compare-go" class="btn small primary">Compare</button>
+      </div>
+      <p id="compare-status" class="help" role="status"></p>
+      <div id="compare-out"></div>
+    </div>
+
+    <h2 id="h-soon">Next two weeks</h2>
+    <p class="help">Tick things off as you finish them. Finished work leaves the forecast. Exams get spaced study sessions: short, repeated practice beats one long cram.</p>
+    <ul id="soon" class="checklist"></ul>
+
+    <h2 id="h-map">Week by week</h2>
+    <ol id="weeks" class="weeks"></ol>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses-sec" aria-labelledby="h-courses" hidden>
+    <h2 id="h-courses">Your courses</h2>
+    <div class="term row">
+      <label>Term starts <input type="date" id="term-start"></label>
+      <label>Term ends <input type="date" id="term-end"></label>
+    </div>
+    <ul id="courses" class="courses"></ul>
+    <div class="panel life">
+      <h3 id="h-life">Life &amp; admin deadlines</h3>
+      <p class="help">The deadlines no syllabus lists: scholarships, internship applications, financial aid, registration, housing, visa paperwork. They join the same forecast.</p>
+      <div class="row addrow">
+        <label for="lf-preset" class="visually-hidden">Kind</label>
+        <select id="lf-preset"></select>
+        <label for="lf-title" class="visually-hidden">What</label>
+        <input id="lf-title" type="text" placeholder="What" autocomplete="off">
+        <label for="lf-date" class="visually-hidden">Due date</label>
+        <input id="lf-date" type="date">
+        <label for="lf-hours" class="visually-hidden">Hours of work</label>
+        <input id="lf-hours" type="number" min="0" max="200" step="0.5" value="8"><span class="help">h</span>
+        <button type="button" id="lf-add" class="btn small">Add</button>
+      </div>
+      <p id="lf-status" class="help" role="status"></p>
+    </div>
+    <div class="row">
+      <button type="button" id="add-course" class="btn">+ Add a course</button>
+      <button type="button" id="reset" class="link">Clear everything</button>
+    </div>
+  </section>
+
+  <section id="editor" class="panel editor" aria-labelledby="h-editor" hidden>
+    <h2 id="h-editor" tabindex="-1">Add a course</h2>
+    <label for="c-name" class="label">Course name</label>
+    <input id="c-name" type="text" placeholder="e.g. CHEM 101 General Chemistry" autocomplete="off">
+    <div class="filepick">
+      <input type="file" id="c-file" accept=".pdf,.txt,application/pdf,text/plain" class="visually-hidden">
+      <label for="c-file" class="btn small">Open a syllabus PDF</label>
+      <button type="button" id="sample-pdf" class="btn small">No PDF handy? Try a sample</button>
+      <span class="help">Or drop a PDF on the box below. It's read on this device.</span>
+    </div>
+    <p id="file-status" class="help" role="status"></p>
+    <label for="c-text" class="label">Or paste the course schedule</label>
+    <textarea id="c-text" rows="7" spellcheck="false" aria-describedby="c-help" placeholder="Copy the schedule table or the 'important dates' list from your syllabus or course site and paste it here."></textarea>
+    <p id="c-help" class="help">Tables, lists, "Oct 7", "10/7", and "Week 9" all work. Nothing is uploaded.</p>
+    <button type="button" id="find" class="btn primary">Find deadlines</button>
+
+    <div id="confirm" hidden>
+      <h3 id="h-confirm" tabindex="-1">Check what we found</h3>
+      <p id="confirm-note" class="help"></p>
+      <div class="table-wrap">
+        <table class="confirm">
+          <caption class="visually-hidden">Deadlines found. Untick rows that aren't real deadlines.</caption>
+          <thead><tr><th scope="col">Keep</th><th scope="col">What</th><th scope="col">Type</th><th scope="col">Due</th><th scope="col">Hours</th><th scope="col">Done</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="row"><button type="button" id="add-row" class="btn small">+ Add a deadline</button></div>
+      <div class="row">
+        <button type="button" id="save-course" class="btn primary">Save course</button>
+        <button type="button" id="cancel" class="btn">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how" class="how">
+    <h2 id="h-how">How the forecast works</h2>
+    <dl class="how-grid">
+      <div><dt>Hours, not dates</dt><dd>Each deadline gets an estimate you can change: final 12 h, project 15, paper 10, exam 8, presentation 5, homework 4, quiz 2.</dd></div>
+      <div><dt>Spread out, like real work</dt><dd>That work is spread over the days before it's due (finals 10 days, projects 14, papers 8, exams 7). So the storm often arrives the week <em>before</em> the deadlines.</dd></div>
+      <div><dt>Against your time</dt><dd>Each week compares to the hours you said you have. Over 110% is a storm warning. If a big item's window runs into one, its start moves a week earlier.</dd></div>
+      <div><dt>Your whole week</dt><dd>Sleep, class times, job shifts, clubs and a rest day decide the free time each day. Coursework is fitted into those free slots, and a week can never hold more than it has.</dd></div>
+      <div><dt>Things affect each other</dt><dd>Extra shifts shrink that week's coursework time and raise your pay. A shift the night before an exam is flagged. A bill that would overdraw you suggests shifts in the week that can best spare them.</dd></div>
+      <div><dt>Study like it works</dt><dd>Each exam gets 3–6 spaced sessions that end in practice tests. Spaced practice and practice testing are the two study methods with the strongest evidence (Dunlosky et al., 2013).</dd></div>
+      <div><dt>Flatten the storms</dt><dd>One tap plans earlier starts (and sometimes earlier finishes) so no week goes far over your time. You see the before and after, and nothing changes until you say so.</dd></div>
+      <div><dt>Private</dt><dd>Everything stays in this browser on this device, including syllabus PDFs (read with Mozilla's pdf.js). No server, no account, no AI service. Works offline once installed.</dd></div>
+    </dl>
+    <p>How well does it read real syllabi? See <a href="about-parser.html">the parser's test results</a>, including what it gets wrong.</p>
+  </section>
+</main>
+
+<footer class="wrap foot mono">
+  <p>Crunch Map v<span id="ver"></span> · Built in November 2026 · Type: Bricolage Grotesque &amp; JetBrains Mono (SIL OFL)</p>
+</footer>
+<script src="core.js"></script>
+<script src="life.js"></script>
+<script src="demo.js"></script>
+<script src="pdfimport.js"></script>
+<script src="samplepdf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

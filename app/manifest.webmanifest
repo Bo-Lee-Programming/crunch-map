@@ -1,0 +1,15 @@
+{
+  "name": "Crunch Map",
+  "short_name": "Crunch Map",
+  "description": "The weather report for your semester: hours of work per week, storm weeks, and when to start. Offline, no account.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2ecdf",
+  "theme_color": "#1c2238",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
